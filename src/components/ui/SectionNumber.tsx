@@ -1,11 +1,11 @@
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
-import { useRef } from 'react'
+import { useRef, type ReactNode } from 'react'
 
 import { cn } from '@/lib/cn'
 
 type SectionNumberProps = {
-  children: string
+  children: ReactNode
   className?: string
   opacity?: number
 }

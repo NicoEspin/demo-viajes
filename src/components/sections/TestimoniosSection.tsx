@@ -1,21 +1,14 @@
 import { useRef } from 'react'
 
+import { AppLink } from '@/components/ui/AppLink'
 import { SectionNumber } from '@/components/ui/SectionNumber'
+import { getTestimonioInitials, testimonios } from '@/data/circuitos'
 import { content } from '@/data/content'
 import { createOneShotTrigger, prefersReducedMotion } from '@/hooks/useGSAPScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 
 import { cn } from '@/lib/cn'
-
-function initials(name: string) {
-  return name
-    .split(' ')
-    .map((part) => part[0])
-    .slice(0, 2)
-    .join('')
-    .toUpperCase()
-}
 
 export function TestimoniosSection() {
   const sectionRef = useRef<HTMLElement | null>(null)
@@ -37,11 +30,7 @@ export function TestimoniosSection() {
         return
       }
 
-      const intro = gsap.timeline({
-        scrollTrigger: {
-          ...createOneShotTrigger(sectionRef.current, 'top 72%'),
-        },
-      })
+      const intro = gsap.timeline({ scrollTrigger: { ...createOneShotTrigger(sectionRef.current, 'top 72%') } })
 
       intro.from('[data-testimonios-intro] > *', {
         opacity: 0,
@@ -71,44 +60,19 @@ export function TestimoniosSection() {
         })
 
         if (avatar) {
-          tl.from(
-            avatar,
-            {
-              opacity: 0,
-              scale: 0.78,
-              duration: 0.55,
-              ease: 'back.out(1.7)',
-            },
-            0.16,
-          )
+          tl.from(avatar, { opacity: 0, scale: 0.78, duration: 0.55, ease: 'back.out(1.7)' }, 0.16)
         }
 
         if (stars.length) {
           tl.from(
             stars,
-            {
-              opacity: 0,
-              y: 10,
-              scale: 0.7,
-              duration: 0.4,
-              stagger: 0.04,
-              ease: 'back.out(1.9)',
-            },
+            { opacity: 0, y: 10, scale: 0.7, duration: 0.4, stagger: 0.04, ease: 'back.out(1.9)' },
             0.26,
           )
         }
 
         if (bodyChildren.length) {
-          tl.from(
-            bodyChildren,
-            {
-              opacity: 0,
-              y: 18,
-              duration: 0.6,
-              stagger: 0.07,
-            },
-            0.18,
-          )
+          tl.from(bodyChildren, { opacity: 0, y: 18, duration: 0.6, stagger: 0.07 }, 0.18)
         }
       })
 
@@ -146,30 +110,18 @@ export function TestimoniosSection() {
           <p className="vc-kicker">{content.testimonios.label}</p>
           <h2 className="mt-5 font-display text-h2 tracking-[-0.03em] text-balance text-vc-ink">
             {content.testimonios.titleLines.map((line) => (
-              <span key={line} className="block">
-                {line}
-              </span>
+              <span key={line} className="block">{line}</span>
             ))}
           </h2>
           <p className="mt-5 max-w-xl text-lg leading-8 text-vc-ink-soft">{content.testimonios.subtitle}</p>
         </div>
 
         <div className="relative z-10 mt-14 grid gap-6 lg:grid-cols-2">
-          {content.testimonios.items.map((item, index) => (
-            <article
-              key={item.name}
-              data-testimonial-card
-              className={cn(
-                'rounded-[2rem] bg-white p-6 shadow-editorial',
-                index === 4 ? 'lg:col-span-2' : '',
-              )}
-            >
+          {testimonios.map((item, index) => (
+            <article key={item.id} data-testimonial-card className={cn('rounded-[2rem] bg-white p-6 shadow-editorial', index === 4 ? 'lg:col-span-2' : '')}>
               <div className="flex items-center gap-4">
-                <div
-                  data-testimonial-avatar
-                  className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-vc-ink text-sm font-medium tracking-[0.08em] text-vc-bg"
-                >
-                  {initials(item.name)}
+                <div data-testimonial-avatar className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-vc-ink text-sm font-medium tracking-[0.08em] text-vc-bg">
+                  {getTestimonioInitials(item.name)}
                 </div>
                 <div data-testimonial-body>
                   <p className="font-medium text-vc-ink">{item.name}</p>
@@ -179,9 +131,7 @@ export function TestimoniosSection() {
 
               <div data-stars className="mt-5 flex gap-1 text-vc-ocre">
                 {Array.from({ length: 5 }).map((_, starIndex) => (
-                  <span key={`${item.name}-${starIndex}`} className="text-lg leading-none">
-                    ★
-                  </span>
+                  <span key={`${item.id}-${starIndex}`} className="text-lg leading-none">★</span>
                 ))}
               </div>
 
@@ -193,7 +143,7 @@ export function TestimoniosSection() {
         </div>
 
         <div className="relative z-10 mt-12 border-t border-vc-border pt-8">
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
             {content.testimonios.metrics.map((metric) => (
               <div key={metric.label} data-metric-item>
                 <p className="font-display text-4xl italic text-vc-ink">{metric.value}</p>
@@ -206,9 +156,9 @@ export function TestimoniosSection() {
             <blockquote className="max-w-2xl font-display text-3xl italic leading-tight text-vc-ink sm:text-4xl">
               {content.testimonios.quote}
             </blockquote>
-            <a href="#contacto" className="vc-button-primary">
+            <AppLink to="/#contacto" className="vc-button-primary">
               {content.testimonios.cta}
-            </a>
+            </AppLink>
           </div>
         </div>
       </div>

@@ -1,8 +1,9 @@
 import { Check, ArrowRight } from 'lucide-react'
 import { useRef } from 'react'
 
+import aboutImage from '@/assets/about.webp'
+import { AppLink } from '@/components/ui/AppLink'
 import { Divider } from '@/components/ui/Divider'
-import { SectionMedia } from '@/components/ui/SectionMedia'
 import { SectionNumber } from '@/components/ui/SectionNumber'
 import { content } from '@/data/content'
 import { useCountUp, useImageReveal, useParallax } from '@/hooks/useGSAPScrollTrigger'
@@ -110,10 +111,10 @@ export function ManifiestoSection() {
               {content.manifiesto.quote}
             </blockquote>
 
-            <a href="#circuitos" className="vc-button-primary">
+            <AppLink to="/circuitos" className="vc-button-primary">
               {content.manifiesto.cta}
               <ArrowRight className="h-4 w-4" />
-            </a>
+            </AppLink>
 
             <p className="max-w-2xl text-sm leading-7 text-vc-ink-soft sm:text-base">
               {content.manifiesto.closing}
@@ -121,15 +122,20 @@ export function ManifiestoSection() {
           </div>
 
           <div className="relative lg:pt-16">
-            <SectionMedia
-              wrapperRef={imageWrapperRef}
-              innerRef={imageRef}
-              alt={content.manifiesto.image.alt}
-              title={content.manifiesto.image.title}
-              caption={content.manifiesto.image.caption}
-              tone={content.manifiesto.image.tone}
-              className="h-[440px] rounded-[2rem]"
-            />
+            <div
+              ref={imageWrapperRef}
+              className="relative h-[440px] overflow-hidden rounded-[2rem] bg-vc-surface shadow-editorial"
+            >
+              <div ref={imageRef} className="h-full w-full">
+                <img
+                  src={aboutImage}
+                  alt={content.manifiesto.image.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </div>

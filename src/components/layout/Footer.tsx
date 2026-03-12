@@ -1,5 +1,7 @@
 import { Instagram, Mail, MapPin, Phone } from 'lucide-react'
 
+import { AppLink } from '@/components/ui/AppLink'
+import { circuitos } from '@/data/circuitos'
 import { content } from '@/data/content'
 
 export function Footer() {
@@ -15,8 +17,12 @@ export function Footer() {
           <div>
             <p className="vc-kicker text-vc-bg/55">Circuitos</p>
             <ul className="mt-4 space-y-3 text-sm text-vc-bg/82">
-              {content.footer.circuits.map((item) => (
-                <li key={item}>{item}</li>
+              {circuitos.map((item) => (
+                <li key={item.id}>
+                  <AppLink to={item.precioConsultar ? '#contacto' : `/circuitos/${item.id}`} className="transition-colors duration-300 hover:text-vc-bg">
+                    {item.nombre}
+                  </AppLink>
+                </li>
               ))}
             </ul>
           </div>
@@ -24,9 +30,10 @@ export function Footer() {
           <div>
             <p className="vc-kicker text-vc-bg/55">Agencia</p>
             <ul className="mt-4 space-y-3 text-sm text-vc-bg/82">
-              {content.footer.agency.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
+              <li><AppLink to="/#nosotros">Quiénes somos</AppLink></li>
+              <li><AppLink to="/#proceso">Cómo funciona</AppLink></li>
+              <li><AppLink to="/#testimonios">Testimonios</AppLink></li>
+              <li><AppLink to="/#contacto">Preguntas frecuentes</AppLink></li>
             </ul>
           </div>
 

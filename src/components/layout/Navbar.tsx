@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { Menu, X } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 
+import { AppLink } from '@/components/ui/AppLink'
 import { content } from '@/data/content'
 import { useNavbarScroll } from '@/hooks/useNavbarScroll'
 import { cn } from '@/lib/cn'
@@ -10,6 +11,7 @@ import { cn } from '@/lib/cn'
 type NavbarProps = {
   isMenuOpen: boolean
   onMenuChange: (open: boolean) => void
+  transparentAtTop?: boolean
 }
 
 function CompassWordmark() {
@@ -26,10 +28,10 @@ function CompassWordmark() {
   )
 }
 
-export function Navbar({ isMenuOpen, onMenuChange }: NavbarProps) {
+export function Navbar({ isMenuOpen, onMenuChange, transparentAtTop = true }: NavbarProps) {
   const navRef = useRef<HTMLElement | null>(null)
   const menuRef = useRef<HTMLDivElement | null>(null)
-  const scrolled = useNavbarScroll(navRef)
+  const scrolled = useNavbarScroll(navRef, isMenuOpen, transparentAtTop)
 
   useEffect(() => {
     const previous = document.body.style.overflow
@@ -101,26 +103,26 @@ export function Navbar({ isMenuOpen, onMenuChange }: NavbarProps) {
         className="fixed inset-x-0 top-0 z-50 border-b border-transparent"
       >
         <div className="vc-container flex h-20 items-center justify-between gap-4">
-          <a href="#inicio" data-nav-tone className="transition-colors duration-300">
+          <AppLink to="/" data-nav-tone className="transition-colors duration-300">
             <CompassWordmark />
-          </a>
+          </AppLink>
 
           <div className="hidden items-center gap-7 lg:flex">
             {content.nav.links.map((link) => (
-              <a
+              <AppLink
                 key={link.href}
-                href={link.href}
+                to={link.href}
                 data-nav-tone
                 className="vc-link-underline text-sm font-medium tracking-[0.08em] transition-colors duration-300"
               >
                 {link.label}
-              </a>
+              </AppLink>
             ))}
           </div>
 
           <div className="flex items-center gap-3">
-            <a
-              href="#contacto"
+            <AppLink
+              to="/#contacto"
               data-nav-cta
               className={cn(
                 'hidden rounded-full border px-5 py-2.5 text-sm font-medium tracking-[0.08em] transition-all duration-300 lg:inline-flex',
@@ -128,7 +130,7 @@ export function Navbar({ isMenuOpen, onMenuChange }: NavbarProps) {
               )}
             >
               {content.nav.cta}
-            </a>
+            </AppLink>
 
             <button
               type="button"
@@ -153,22 +155,22 @@ export function Navbar({ isMenuOpen, onMenuChange }: NavbarProps) {
         <div className="flex h-full flex-col justify-between">
           <div className="space-y-5">
             {content.nav.links.map((link) => (
-              <a
+              <AppLink
                 key={link.href}
-                href={link.href}
+                to={link.href}
                 data-menu-item
                 onClick={() => onMenuChange(false)}
                 className="block font-display text-5xl leading-none tracking-[-0.03em] text-vc-ink"
               >
                 {link.label}
-              </a>
+              </AppLink>
             ))}
           </div>
 
           <div className="space-y-6">
-            <a href="#contacto" onClick={() => onMenuChange(false)} className="vc-button-primary w-full">
+            <AppLink to="/#contacto" onClick={() => onMenuChange(false)} className="vc-button-primary w-full">
               {content.nav.cta}
-            </a>
+            </AppLink>
             <p className="text-sm leading-relaxed text-vc-ink-soft">
               Circuitos con criterio. Sin apuro. Una mirada editorial sobre Córdoba, pensada para
               consultas reales y viajes bien armados.

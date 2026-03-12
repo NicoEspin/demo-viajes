@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react'
 import { useRef } from 'react'
 
+import { AppLink } from '@/components/ui/AppLink'
 import { SectionNumber } from '@/components/ui/SectionNumber'
 import { content } from '@/data/content'
 import { createOneShotTrigger, prefersReducedMotion } from '@/hooks/useGSAPScrollTrigger'
@@ -174,10 +175,10 @@ export function ProcesoSection() {
             </div>
           </div>
 
-          <a href="#contacto" data-proceso-cta className="vc-button-ocre mt-8 lg:mt-0">
+          <AppLink to="/#contacto" data-proceso-cta className="vc-button-ocre mt-8 lg:mt-0">
             {content.proceso.cta}
             <ArrowRight className="h-4 w-4" />
-          </a>
+          </AppLink>
         </div>
       </div>
     </section>

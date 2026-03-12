@@ -3,7 +3,8 @@ import gsap from 'gsap'
 import { ArrowDown, ArrowRight } from 'lucide-react'
 import { useRef } from 'react'
 
-import { SectionMedia } from '@/components/ui/SectionMedia'
+import { AppLink } from '@/components/ui/AppLink'
+import heroImage from '@/assets/hero.webp'
 import { content } from '@/data/content'
 
 export function HeroSection() {
@@ -71,15 +72,15 @@ export function HeroSection() {
       className="relative min-h-screen overflow-hidden bg-vc-ink text-vc-bg"
     >
       <div data-hero-bg className="absolute inset-0">
-        <SectionMedia
-          innerRef={mediaInnerRef}
-          alt={content.hero.image.alt}
-          title={content.hero.image.title}
-          caption={content.hero.image.caption}
-          tone={content.hero.image.tone}
-          className="h-full rounded-none shadow-none"
-          innerClassName="h-full w-full"
-        />
+        <div ref={mediaInnerRef} className="h-full w-full">
+          <img
+            src={heroImage}
+            alt={content.hero.image.alt}
+            loading="eager"
+            fetchPriority="high"
+            className="h-full w-full object-cover"
+          />
+        </div>
       </div>
       <div data-hero-overlay className="absolute inset-0 bg-[color:var(--vc-overlay-img)]" />
 
@@ -110,13 +111,13 @@ export function HeroSection() {
             </p>
 
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <a href="#circuitos" data-hero-cta className="vc-button-primary">
+              <AppLink to="/circuitos" data-hero-cta className="vc-button-primary">
                 {content.hero.ctaPrimary}
                 <ArrowRight className="h-4 w-4" />
-              </a>
-              <a href="#contacto" data-hero-cta className="vc-button-secondary text-vc-bg">
+              </AppLink>
+              <AppLink to="/#contacto" data-hero-cta className="vc-button-secondary text-vc-bg">
                 {content.hero.ctaSecondary}
-              </a>
+              </AppLink>
             </div>
           </div>
 
@@ -124,14 +125,14 @@ export function HeroSection() {
         </div>
 
         <div className="mt-10 flex items-end justify-between gap-6">
-          <a
-            href="#nosotros"
+          <AppLink
+            to="/#nosotros"
             data-hero-scroll
             className="inline-flex items-center gap-3 text-xs uppercase tracking-[0.18em] text-vc-bg/78"
           >
             <ArrowDown data-hero-scroll-arrow className="h-4 w-4" />
             {content.hero.scrollCue}
-          </a>
+          </AppLink>
 
           <p
             data-hero-badge
