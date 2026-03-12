@@ -32,6 +32,7 @@ export function Navbar({ isMenuOpen, onMenuChange, transparentAtTop = true }: Na
   const navRef = useRef<HTMLElement | null>(null)
   const menuRef = useRef<HTMLDivElement | null>(null)
   const scrolled = useNavbarScroll(navRef, isMenuOpen, transparentAtTop)
+  const forceSolidAtTop = !transparentAtTop
 
   useEffect(() => {
     const previous = document.body.style.overflow
@@ -100,10 +101,26 @@ export function Navbar({ isMenuOpen, onMenuChange, transparentAtTop = true }: Na
         data-navbar
         role="navigation"
         aria-label="Navegación principal"
-        className="fixed inset-x-0 top-0 z-50 border-b border-transparent"
+        className={cn(
+          'fixed inset-x-0 top-0 z-50 border-b border-transparent transition-colors duration-300',
+          forceSolidAtTop && 'border-vc-border bg-[rgba(247,243,238,0.96)] backdrop-blur-[12px]',
+        )}
+        style={
+          forceSolidAtTop
+            ? {
+                backgroundColor: 'rgba(247,243,238,0.96)',
+                backdropFilter: 'blur(12px)',
+                borderBottomColor: '#D8D0C8',
+              }
+            : undefined
+        }
       >
         <div className="vc-container flex h-20 items-center justify-between gap-4">
-          <AppLink to="/" data-nav-tone className="transition-colors duration-300">
+          <AppLink
+            to="/"
+            data-nav-tone
+            className={cn('transition-colors duration-300', forceSolidAtTop && 'text-vc-ink')}
+          >
             <CompassWordmark />
           </AppLink>
 
@@ -113,7 +130,10 @@ export function Navbar({ isMenuOpen, onMenuChange, transparentAtTop = true }: Na
                 key={link.href}
                 to={link.href}
                 data-nav-tone
-                className="vc-link-underline text-sm font-medium tracking-[0.08em] transition-colors duration-300"
+                className={cn(
+                  'vc-link-underline text-sm font-medium tracking-[0.08em] transition-colors duration-300',
+                  forceSolidAtTop && 'text-vc-ink',
+                )}
               >
                 {link.label}
               </AppLink>
@@ -126,7 +146,9 @@ export function Navbar({ isMenuOpen, onMenuChange, transparentAtTop = true }: Na
               data-nav-cta
               className={cn(
                 'hidden rounded-full border px-5 py-2.5 text-sm font-medium tracking-[0.08em] transition-all duration-300 lg:inline-flex',
-                scrolled ? 'bg-vc-verde text-vc-bg' : 'bg-transparent text-vc-bg',
+                scrolled || forceSolidAtTop
+                  ? 'border-vc-verde bg-vc-verde text-vc-bg'
+                  : 'bg-transparent text-vc-bg',
               )}
             >
               {content.nav.cta}
@@ -137,7 +159,10 @@ export function Navbar({ isMenuOpen, onMenuChange, transparentAtTop = true }: Na
               data-nav-tone
               aria-label={isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
               onClick={() => onMenuChange(!isMenuOpen)}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-current/15 transition-colors duration-300 lg:hidden"
+              className={cn(
+                'inline-flex h-11 w-11 items-center justify-center rounded-full border border-current/15 transition-colors duration-300 lg:hidden',
+                forceSolidAtTop && 'text-vc-ink',
+              )}
             >
               {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>

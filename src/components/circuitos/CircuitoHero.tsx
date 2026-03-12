@@ -73,7 +73,7 @@ export function CircuitoHero({ circuito }: CircuitoHeroProps) {
   )
 
   return (
-    <section ref={sectionRef} className="relative min-h-[90vh] overflow-hidden bg-vc-ink text-vc-bg">
+    <section ref={sectionRef} className="relative min-h-screen overflow-hidden bg-vc-ink text-vc-bg">
       <img
         ref={imageRef}
         src={circuito.imagenHero}
@@ -84,7 +84,7 @@ export function CircuitoHero({ circuito }: CircuitoHeroProps) {
       />
       <div className="absolute inset-0 bg-[rgba(28,25,22,0.4)]" />
 
-      <div className="vc-container relative z-10 flex min-h-[90vh] flex-col justify-between pb-12 pt-28 lg:pb-14">
+      <div className="vc-container relative z-10 flex min-h-screen flex-col justify-between pb-12 pt-28 lg:pb-14">
         <div data-circuito-breadcrumb className="text-[0.72rem] uppercase tracking-[0.18em] text-white/72">
           <AppLink to="/" className="hover:text-white">Inicio</AppLink>
           <span className="mx-2 text-white/45">-&gt;</span>

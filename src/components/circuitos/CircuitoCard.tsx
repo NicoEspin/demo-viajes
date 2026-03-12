@@ -13,7 +13,7 @@ type CircuitoCardProps = {
 
 export function CircuitoCard({ circuito, variant, className }: CircuitoCardProps) {
   const isBanner = variant === 'banner'
-  const href = circuito.precioConsultar ? '#contacto' : `/circuitos/${circuito.id}`
+  const href = circuito.precioConsultar ? '/#contacto' : `/circuitos/${circuito.id}`
 
   if (isBanner) {
     return (

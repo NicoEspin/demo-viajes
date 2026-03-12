@@ -19,7 +19,7 @@ export function Footer() {
             <ul className="mt-4 space-y-3 text-sm text-vc-bg/82">
               {circuitos.map((item) => (
                 <li key={item.id}>
-                  <AppLink to={item.precioConsultar ? '#contacto' : `/circuitos/${item.id}`} className="transition-colors duration-300 hover:text-vc-bg">
+                  <AppLink to={item.precioConsultar ? '/#contacto' : `/circuitos/${item.id}`} className="transition-colors duration-300 hover:text-vc-bg">
                     {item.nombre}
                   </AppLink>
                 </li>

@@ -35,6 +35,11 @@ function AppShell() {
   }, [location.pathname])
 
   const transparentAtTop = location.pathname === '/' || Boolean(currentCircuito)
+  const navbarMode = location.pathname === '/'
+    ? 'home'
+    : currentCircuito
+      ? 'detail'
+      : 'catalog'
   const whatsappHref = currentCircuito
     ? buildWhatsAppUrl(`Hola, me interesa el circuito ${currentCircuito.nombre}`)
     : content.brand.whatsappUrl
@@ -145,7 +150,12 @@ function AppShell() {
     <div className="bg-vc-bg text-vc-ink">
       <ScrollProgress />
       <div ref={overlayRef} className="pointer-events-none fixed inset-0 z-[120] bg-[#120f0d] opacity-0" />
-      <Navbar isMenuOpen={isMenuOpen} onMenuChange={setIsMenuOpen} transparentAtTop={transparentAtTop} />
+      <Navbar
+        key={navbarMode}
+        isMenuOpen={isMenuOpen}
+        onMenuChange={setIsMenuOpen}
+        transparentAtTop={transparentAtTop}
+      />
 
       <Routes>
         <Route path="/" element={<HomePage />} />

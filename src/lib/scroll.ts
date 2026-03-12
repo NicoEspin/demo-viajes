@@ -17,10 +17,25 @@ export function getHashTarget(hash: string) {
   return document.getElementById(id)
 }
 
+function withInstantScroll(callback: () => void) {
+  const root = document.documentElement
+  const previousInlineBehavior = root.style.scrollBehavior
+
+  root.style.scrollBehavior = 'auto'
+  callback()
+
+  window.requestAnimationFrame(() => {
+    root.style.scrollBehavior = previousInlineBehavior
+  })
+}
+
 export function resetWindowScroll() {
-  window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
-  document.documentElement.scrollTop = 0
-  document.body.scrollTop = 0
+  withInstantScroll(() => {
+    window.scrollTo(0, 0)
+    document.scrollingElement?.scrollTo(0, 0)
+    document.documentElement.scrollTop = 0
+    document.body.scrollTop = 0
+  })
 }
 
 export function setPendingScrollTarget(hash: string) {
@@ -67,6 +82,16 @@ export function scrollToHashTarget(hash: string, behavior: ScrollBehavior = 'aut
   if (!target) return false
 
   const targetTop = window.scrollY + target.getBoundingClientRect().top - getNavbarOffset()
-  window.scrollTo({ top: Math.max(0, targetTop), behavior })
+
+  if (behavior === 'smooth') {
+    window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' })
+    return true
+  }
+
+  withInstantScroll(() => {
+    window.scrollTo(0, Math.max(0, targetTop))
+    document.scrollingElement?.scrollTo(0, Math.max(0, targetTop))
+  })
+
   return true
 }
