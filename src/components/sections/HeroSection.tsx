@@ -1,0 +1,146 @@
+import { useGSAP } from '@gsap/react'
+import gsap from 'gsap'
+import { ArrowDown, ArrowRight } from 'lucide-react'
+import { useRef } from 'react'
+
+import { SectionMedia } from '@/components/ui/SectionMedia'
+import { content } from '@/data/content'
+
+export function HeroSection() {
+  const sectionRef = useRef<HTMLElement | null>(null)
+  const mediaInnerRef = useRef<HTMLDivElement | null>(null)
+
+  useGSAP(
+    () => {
+      if (!sectionRef.current) return
+
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (reduced) {
+        gsap.set('[data-hero-overlay]', { opacity: 1 })
+        gsap.set('[data-hero-title] .line', { clipPath: 'inset(0% 0 0 0)' })
+        return
+      }
+
+      const tl = gsap.timeline({ defaults: { ease: 'expo.out' } })
+
+      tl.from('[data-hero-bg]', { scale: 1.08, duration: 2, ease: 'power1.out' })
+      tl.from('[data-hero-overlay]', { opacity: 0, duration: 0.8 }, '-=1.6')
+      tl.from('[data-hero-label]', { opacity: 0, y: 15, duration: 0.8 }, '-=1.2')
+      tl.from(
+        '[data-hero-title] .line',
+        {
+          clipPath: 'inset(100% 0 0 0)',
+          duration: 1,
+          stagger: 0.2,
+        },
+        '-=1.1',
+      )
+      tl.from('[data-hero-sub]', { opacity: 0, y: 10, duration: 0.8 }, '-=0.5')
+      tl.from('[data-hero-intro]', { opacity: 0, y: 10, duration: 0.8 }, '-=0.55')
+      tl.from('[data-hero-cta]', { opacity: 0, y: 20, stagger: 0.12, duration: 0.6 }, '-=0.45')
+      tl.from('[data-hero-scroll]', { opacity: 0, duration: 0.6 }, '-=0.2')
+      tl.from('[data-hero-badge]', { opacity: 0, duration: 0.6 }, '-=0.35')
+
+      gsap.to('[data-hero-scroll-arrow]', {
+        y: 6,
+        repeat: -1,
+        yoyo: true,
+        duration: 1.2,
+        ease: 'sine.inOut',
+      })
+
+      gsap.to(mediaInnerRef.current, {
+        yPercent: -20,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 1.5,
+        },
+      })
+    },
+    { scope: sectionRef },
+  )
+
+  return (
+    <section
+      id="inicio"
+      ref={sectionRef}
+      data-hero-section
+      className="relative min-h-screen overflow-hidden bg-vc-ink text-vc-bg"
+    >
+      <div data-hero-bg className="absolute inset-0">
+        <SectionMedia
+          innerRef={mediaInnerRef}
+          alt={content.hero.image.alt}
+          title={content.hero.image.title}
+          caption={content.hero.image.caption}
+          tone={content.hero.image.tone}
+          className="h-full rounded-none shadow-none"
+          innerClassName="h-full w-full"
+        />
+      </div>
+      <div data-hero-overlay className="absolute inset-0 bg-[color:var(--vc-overlay-img)]" />
+
+      <div className="vc-container relative z-10 flex min-h-screen flex-col justify-end pb-16 pt-28 sm:pb-20 lg:pb-14">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.86fr)_minmax(0,0.14fr)] lg:items-end">
+          <div className="max-w-5xl">
+            <p data-hero-label className="mb-6 text-xs tracking-[0.24em] text-vc-bg/80 sm:text-sm">
+              {content.hero.label}
+            </p>
+
+            <h1
+              data-hero-title
+              className="max-w-4xl font-display text-hero tracking-[-0.03em] text-balance text-vc-bg"
+            >
+              {content.hero.titleLines.map((line) => (
+                <span key={line} className="line block overflow-hidden">
+                  <span className="block">{line}</span>
+                </span>
+              ))}
+            </h1>
+
+            <p data-hero-sub className="mt-6 max-w-xl text-lg leading-8 text-vc-bg/88 sm:text-xl">
+              {content.hero.subtitle}
+            </p>
+
+            <p data-hero-intro className="mt-6 max-w-md text-sm leading-7 text-vc-bg/76 sm:text-base">
+              {content.hero.intro}
+            </p>
+
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <a href="#circuitos" data-hero-cta className="vc-button-primary">
+                {content.hero.ctaPrimary}
+                <ArrowRight className="h-4 w-4" />
+              </a>
+              <a href="#contacto" data-hero-cta className="vc-button-secondary text-vc-bg">
+                {content.hero.ctaSecondary}
+              </a>
+            </div>
+          </div>
+
+          <div className="hidden lg:block" />
+        </div>
+
+        <div className="mt-10 flex items-end justify-between gap-6">
+          <a
+            href="#nosotros"
+            data-hero-scroll
+            className="inline-flex items-center gap-3 text-xs uppercase tracking-[0.18em] text-vc-bg/78"
+          >
+            <ArrowDown data-hero-scroll-arrow className="h-4 w-4" />
+            {content.hero.scrollCue}
+          </a>
+
+          <p
+            data-hero-badge
+            className="hidden origin-bottom-right rotate-90 text-xs uppercase tracking-[0.22em] text-vc-bg/72 md:block"
+          >
+            {content.hero.badge}
+          </p>
+        </div>
+      </div>
+    </section>
+  )
+}

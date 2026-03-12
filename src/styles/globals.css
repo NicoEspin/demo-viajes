@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --vc-bg: #f7f3ee;
+  --vc-surface: #eeeae4;
+  --vc-ink: #1c1916;
+  --vc-ink-soft: #5c5650;
+  --vc-verde: #3d6b52;
+  --vc-verde-light: #a8c5b0;
+  --vc-ocre: #b8722a;
+  --vc-ocre-light: #e8c49a;
+  --vc-cielo: #c8d8e8;
+  --vc-border: #d8d0c8;
+  --vc-overlay-img: rgba(28, 25, 22, 0.35);
+  --vc-overlay-verde: rgba(61, 107, 82, 0.55);
+  --vc-s2-bg: #f7f3ee;
+  --vc-s3-bg: #eeeae4;
+  --vc-s4-bg: #3d6b52;
+  --vc-s5-bg: #c8d8e8;
+  --vc-s6-bg: #1c1916;
+  --vc-footer-bg: #0f0d0b;
+  --font-display: 'Playfair Display', serif;
+  --font-sans: 'Cabinet Grotesk', sans-serif;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@layer base {
+  * {
+    @apply border-vc-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--vc-bg);
+  }
+
+  body {
+    @apply m-0 bg-vc-bg font-sans text-vc-ink antialiased;
+    background-image: radial-gradient(circle at top left, rgba(255, 255, 255, 0.9), transparent 35%),
+      linear-gradient(180deg, rgba(247, 243, 238, 0.98), rgba(247, 243, 238, 1));
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    @apply outline-none ring-2 ring-vc-verde ring-offset-2 ring-offset-transparent;
+  }
+
+  ::selection {
+    background: rgba(184, 114, 42, 0.2);
+    color: var(--vc-ink);
+  }
+}
+
+@layer components {
+  .vc-container {
+    width: min(1180px, calc(100% - 2rem));
+    margin-inline: auto;
+  }
+
+  .vc-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-medium tracking-[0.08em] transition-all duration-300;
+  }
+
+  .vc-button-primary {
+    @apply vc-button bg-vc-verde text-vc-bg hover:bg-[#335a45];
+  }
+
+  .vc-button-secondary {
+    @apply vc-button border border-current bg-transparent;
+  }
+
+  .vc-button-ocre {
+    @apply vc-button bg-vc-ocre text-vc-bg hover:bg-[#9f6326];
+  }
+
+  .vc-link-underline {
+    position: relative;
+  }
+
+  .vc-link-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -0.35rem;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 300ms var(--ease-smooth);
+  }
+
+  .vc-link-underline:hover::after,
+  .vc-link-underline:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .vc-kicker {
+    @apply text-[0.72rem] uppercase tracking-[0.18em] text-vc-ink-soft;
+  }
+
+  .vc-section {
+    @apply relative overflow-hidden py-section-sm md:py-[100px] lg:py-section;
+  }
+
+  .vc-panel {
+    @apply rounded-[2rem] border border-black/5 bg-white/70 shadow-editorial backdrop-blur-sm;
+  }
+
+  .vc-input {
+    @apply w-full rounded-[1.2rem] border border-white/10 bg-white/5 px-4 py-3 text-vc-bg placeholder:text-vc-bg/45 focus:border-vc-verde-light;
+  }
+
+  .vc-paper {
+    background-image: radial-gradient(circle at top left, rgba(255, 255, 255, 0.7), transparent 40%),
+      linear-gradient(135deg, rgba(184, 114, 42, 0.08), rgba(61, 107, 82, 0.04));
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+body::-webkit-scrollbar {
+  width: 10px;
+}
+
+body::-webkit-scrollbar-track {
+  background: rgba(216, 208, 200, 0.35);
+}
+
+body::-webkit-scrollbar-thumb {
+  background: rgba(61, 107, 82, 0.45);
+  border-radius: 999px;
+}
+
+@keyframes vc-pulse-ring {
+  0% {
+    opacity: 0.42;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.85);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
