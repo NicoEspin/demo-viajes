@@ -29,26 +29,36 @@ export function CircuitoHero({ circuito }: CircuitoHeroProps) {
     () => {
       if (!sectionRef.current || !imageRef.current) return
 
+      const section = sectionRef.current
+      const titleLineElements = section.querySelectorAll<HTMLElement>('[data-circuito-hero-title] .line')
+      const breadcrumb = section.querySelector<HTMLElement>('[data-circuito-breadcrumb]')
+      const heroLabel = section.querySelector<HTMLElement>('[data-circuito-hero-label]')
+      const heroTagline = section.querySelector<HTMLElement>('[data-circuito-hero-tagline]')
+      const heroPanel = section.querySelector<HTMLElement>('[data-circuito-hero-panel]')
+      const heroBadge = section.querySelector<HTMLElement>('[data-circuito-hero-badge]')
+      const scrollCue = section.querySelector<HTMLElement>('[data-circuito-scroll]')
+      const scrollArrow = section.querySelector<HTMLElement>('[data-circuito-scroll-arrow]')
+
       if (prefersReducedMotion()) {
-        gsap.set('[data-circuito-hero-title] .line', { clipPath: 'inset(0% 0 0 0)' })
-        gsap.set('[data-circuito-hero-panel]', { opacity: 1, y: 0 })
-        gsap.set('[data-circuito-hero-badge]', { opacity: 1 })
+        gsap.set(titleLineElements, { clipPath: 'inset(0% 0 0 0)' })
+        gsap.set([breadcrumb, heroLabel, heroTagline, heroPanel, heroBadge, scrollCue].filter(Boolean), {
+          opacity: 1,
+          y: 0,
+        })
         return
       }
 
       const tl = gsap.timeline({ defaults: { ease: 'expo.out' } })
       tl.from(imageRef.current, { scale: 1.08, duration: 2, ease: 'power1.out' })
-      tl.from('[data-circuito-breadcrumb]', { opacity: 0, y: 12, duration: 0.5 }, '-=1.45')
-      tl.from('[data-circuito-hero-label]', { opacity: 0, y: 12, duration: 0.6 }, '-=1.2')
-      tl.from(
-        '[data-circuito-hero-title] .line',
-        { clipPath: 'inset(100% 0 0 0)', duration: 0.9, stagger: 0.16 },
-        '-=1.05',
-      )
-      tl.from('[data-circuito-hero-tagline]', { opacity: 0, y: 12, duration: 0.6 }, '-=0.45')
-      tl.from('[data-circuito-hero-panel]', { opacity: 0, y: 26, duration: 0.75 }, '-=0.35')
-      tl.from('[data-circuito-hero-badge]', { opacity: 0, duration: 0.55 }, '-=0.2')
-      tl.from('[data-circuito-scroll]', { opacity: 0, duration: 0.5 }, '-=0.25')
+      if (breadcrumb) tl.from(breadcrumb, { opacity: 0, y: 12, duration: 0.5 }, '-=1.45')
+      if (heroLabel) tl.from(heroLabel, { opacity: 0, y: 12, duration: 0.6 }, '-=1.2')
+      if (titleLineElements.length) {
+        tl.from(titleLineElements, { clipPath: 'inset(100% 0 0 0)', duration: 0.9, stagger: 0.16 }, '-=1.05')
+      }
+      if (heroTagline) tl.from(heroTagline, { opacity: 0, y: 12, duration: 0.6 }, '-=0.45')
+      if (heroPanel) tl.from(heroPanel, { opacity: 0, y: 26, duration: 0.75 }, '-=0.35')
+      if (heroBadge) tl.from(heroBadge, { opacity: 0, duration: 0.55 }, '-=0.2')
+      if (scrollCue) tl.from(scrollCue, { opacity: 0, duration: 0.5 }, '-=0.25')
 
       gsap.to(imageRef.current, {
         yPercent: -15,
@@ -61,15 +71,17 @@ export function CircuitoHero({ circuito }: CircuitoHeroProps) {
         },
       })
 
-      gsap.to('[data-circuito-scroll-arrow]', {
-        y: 6,
-        repeat: -1,
-        yoyo: true,
-        duration: 1.2,
-        ease: 'sine.inOut',
-      })
+      if (scrollArrow) {
+        gsap.to(scrollArrow, {
+          y: 6,
+          repeat: -1,
+          yoyo: true,
+          duration: 1.2,
+          ease: 'sine.inOut',
+        })
+      }
     },
-    { scope: sectionRef },
+    { dependencies: [circuito.id], revertOnUpdate: true },
   )
 
   return (

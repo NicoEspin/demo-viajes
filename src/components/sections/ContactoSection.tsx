@@ -21,13 +21,15 @@ export function ContactoSection() {
       const form = sectionRef.current.querySelector<HTMLElement>('[data-contacto-form]')
       const fields = gsap.utils.toArray<HTMLElement>('[data-contacto-field]', sectionRef.current)
       const submit = sectionRef.current.querySelector<HTMLElement>('[data-contacto-submit]')
+      const introItems = sectionRef.current.querySelectorAll<HTMLElement>('[data-contacto-intro] > *')
+      const outro = sectionRef.current.querySelector<HTMLElement>('[data-contacto-outro]')
 
       if (prefersReducedMotion()) {
-        gsap.set('[data-contacto-intro] > *', { opacity: 1, y: 0 })
+        gsap.set(introItems, { opacity: 1, y: 0 })
         gsap.set(infoItems, { opacity: 1, x: 0, y: 0 })
         gsap.set(socials, { opacity: 1, y: 0 })
         gsap.set(quote, { opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)' })
-        gsap.set('[data-contacto-outro]', { opacity: 1, y: 0 })
+        gsap.set(outro, { opacity: 1, y: 0 })
         gsap.set(form, { opacity: 1, y: 0, scale: 1, clipPath: 'inset(0 0 0% 0)' })
         gsap.set(fields, { opacity: 1, y: 0 })
         gsap.set(submit, { opacity: 1, y: 0 })
@@ -40,13 +42,15 @@ export function ContactoSection() {
         },
       })
 
-      intro.from('[data-contacto-intro] > *', {
-        opacity: 0,
-        y: 24,
-        duration: 0.78,
-        stagger: 0.08,
-        ease: 'power2.out',
-      })
+      if (introItems.length) {
+        intro.from(introItems, {
+          opacity: 0,
+          y: 24,
+          duration: 0.78,
+          stagger: 0.08,
+          ease: 'power2.out',
+        })
+      }
 
       if (infoItems.length) {
         intro.from(
@@ -91,16 +95,18 @@ export function ContactoSection() {
         )
       }
 
-      intro.from(
-        '[data-contacto-outro]',
-        {
-          opacity: 0,
-          y: 22,
-          duration: 0.72,
-          ease: 'power2.out',
-        },
-        '-=0.5',
-      )
+      if (outro) {
+        intro.from(
+          outro,
+          {
+            opacity: 0,
+            y: 22,
+            duration: 0.72,
+            ease: 'power2.out',
+          },
+          '-=0.5',
+        )
+      }
 
       if (form) {
         const formTl = gsap.timeline({
@@ -144,7 +150,7 @@ export function ContactoSection() {
         }
       }
     },
-    { scope: sectionRef },
+    [],
   )
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {

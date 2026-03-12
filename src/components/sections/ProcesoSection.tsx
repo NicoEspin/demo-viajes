@@ -18,14 +18,19 @@ export function ProcesoSection() {
       const steps = gsap.utils.toArray<HTMLElement>('[data-step]', sectionRef.current)
       const guarantee = sectionRef.current.querySelector<HTMLElement>('[data-proceso-guarantee]')
       const divider = sectionRef.current.querySelector<HTMLElement>('[data-proceso-divider]')
+      const introItems = sectionRef.current.querySelectorAll<HTMLElement>('[data-proceso-intro] > *')
+      const stepNumbers = sectionRef.current.querySelectorAll<HTMLElement>('[data-step-number]')
+      const stepCopyItems = sectionRef.current.querySelectorAll<HTMLElement>('[data-step-copy] > *')
+      const guaranteeCopyItems = sectionRef.current.querySelectorAll<HTMLElement>('[data-proceso-guarantee-copy] > *')
+      const cta = sectionRef.current.querySelector<HTMLElement>('[data-proceso-cta]')
 
       if (prefersReducedMotion()) {
         gsap.set(steps, { opacity: 1, x: 0, y: 0, scale: 1, clearProps: 'transform' })
-        gsap.set('[data-step-number]', { opacity: 0.7, y: 0, rotate: 0 })
-        gsap.set('[data-step-copy] > *', { opacity: 1, y: 0 })
-        gsap.set('[data-proceso-divider]', { opacity: 1, scaleX: 1 })
-        gsap.set('[data-proceso-guarantee-copy] > *', { opacity: 1, y: 0 })
-        gsap.set('[data-proceso-cta]', { opacity: 1, y: 0 })
+        gsap.set(stepNumbers, { opacity: 0.7, y: 0, rotate: 0 })
+        gsap.set(stepCopyItems, { opacity: 1, y: 0 })
+        gsap.set(divider, { opacity: 1, scaleX: 1 })
+        gsap.set(guaranteeCopyItems, { opacity: 1, y: 0 })
+        gsap.set(cta, { opacity: 1, y: 0 })
         return
       }
 
@@ -35,13 +40,15 @@ export function ProcesoSection() {
         },
       })
 
-      tl.from('[data-proceso-intro] > *', {
-        opacity: 0,
-        y: 24,
-        duration: 0.75,
-        stagger: 0.08,
-        ease: 'power2.out',
-      })
+      if (introItems.length) {
+        tl.from(introItems, {
+          opacity: 0,
+          y: 24,
+          duration: 0.75,
+          stagger: 0.08,
+          ease: 'power2.out',
+        })
+      }
 
       tl.from(
         steps,
@@ -58,30 +65,34 @@ export function ProcesoSection() {
         '-=0.2',
       )
 
-      tl.from(
-        '[data-step-number]',
-        {
-          opacity: 0,
-          y: 26,
-          rotate: (_index) => (_index % 2 === 0 ? -8 : 8),
-          duration: 0.8,
-          stagger: 0.12,
-          ease: 'expo.out',
-        },
-        '-=0.72',
-      )
+      if (stepNumbers.length) {
+        tl.from(
+          stepNumbers,
+          {
+            opacity: 0,
+            y: 26,
+            rotate: (_index) => (_index % 2 === 0 ? -8 : 8),
+            duration: 0.8,
+            stagger: 0.12,
+            ease: 'expo.out',
+          },
+          '-=0.72',
+        )
+      }
 
-      tl.from(
-        '[data-step-copy] > *',
-        {
-          opacity: 0,
-          y: 22,
-          duration: 0.65,
-          stagger: 0.06,
-          ease: 'power2.out',
-        },
-        '-=0.74',
-      )
+      if (stepCopyItems.length) {
+        tl.from(
+          stepCopyItems,
+          {
+            opacity: 0,
+            y: 22,
+            duration: 0.65,
+            stagger: 0.06,
+            ease: 'power2.out',
+          },
+          '-=0.74',
+        )
+      }
 
       if (divider) {
         tl.from(
@@ -98,7 +109,7 @@ export function ProcesoSection() {
 
       if (guarantee) {
         tl.from(
-          '[data-proceso-guarantee-copy] > *',
+          guaranteeCopyItems,
           {
             opacity: 0,
             y: 26,
@@ -110,18 +121,20 @@ export function ProcesoSection() {
         )
       }
 
-      tl.from(
-        '[data-proceso-cta]',
-        {
-          opacity: 0,
-          y: 20,
-          duration: 0.7,
-          ease: 'power2.out',
-        },
-        '-=0.4',
-      )
+      if (cta) {
+        tl.from(
+          cta,
+          {
+            opacity: 0,
+            y: 20,
+            duration: 0.7,
+            ease: 'power2.out',
+          },
+          '-=0.4',
+        )
+      }
     },
-    { scope: sectionRef },
+    [],
   )
 
   return (

@@ -67,19 +67,28 @@ export function CircuitosPage() {
     () => {
       if (!heroRef.current) return
 
+      const catalogNumber = heroRef.current.querySelector<HTMLElement>('[data-catalog-number]')
+      const catalogLabel = heroRef.current.querySelector<HTMLElement>('[data-catalog-label]')
+      const catalogTitleLines = heroRef.current.querySelectorAll<HTMLElement>('[data-catalog-title] .line')
+      const catalogIntroItems = heroRef.current.querySelectorAll<HTMLElement>('[data-catalog-intro] > *')
+
       if (prefersReducedMotion()) {
-        gsap.set('[data-catalog-title] .line', { clipPath: 'inset(0% 0 0 0)' })
-        gsap.set('[data-catalog-intro] > *', { opacity: 1, y: 0 })
+        gsap.set(catalogTitleLines, { clipPath: 'inset(0% 0 0 0)' })
+        gsap.set([catalogNumber, catalogLabel, ...catalogIntroItems].filter(Boolean), { opacity: 1, y: 0, x: 0 })
         return
       }
 
       const tl = gsap.timeline({ defaults: { ease: 'expo.out' } })
-      tl.from('[data-catalog-number]', { opacity: 0, x: -30, duration: 0.9 })
-      tl.from('[data-catalog-label]', { opacity: 0, y: 10, duration: 0.5 }, '-=0.5')
-      tl.from('[data-catalog-title] .line', { clipPath: 'inset(100% 0 0 0)', duration: 0.9, stagger: 0.16 }, '-=0.25')
-      tl.from('[data-catalog-intro] > *', { opacity: 0, y: 16, duration: 0.6, stagger: 0.08 }, '-=0.45')
+      if (catalogNumber) tl.from(catalogNumber, { opacity: 0, x: -30, duration: 0.9 })
+      if (catalogLabel) tl.from(catalogLabel, { opacity: 0, y: 10, duration: 0.5 }, '-=0.5')
+      if (catalogTitleLines.length) {
+        tl.from(catalogTitleLines, { clipPath: 'inset(100% 0 0 0)', duration: 0.9, stagger: 0.16 }, '-=0.25')
+      }
+      if (catalogIntroItems.length) {
+        tl.from(catalogIntroItems, { opacity: 0, y: 16, duration: 0.6, stagger: 0.08 }, '-=0.45')
+      }
     },
-    { scope: heroRef },
+    [],
   )
 
   return (

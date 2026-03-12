@@ -112,21 +112,29 @@ function AppShell() {
     return cleanup
   }, [location.pathname, location.hash, location.key])
 
-  useGSAP(
-    () => {
-      const refresh = () => ScrollTrigger.refresh()
-      const timeout = window.setTimeout(refresh, 80)
-      window.addEventListener('load', refresh)
-      window.addEventListener('resize', refresh)
+  useLayoutEffect(() => {
+    let frameOne = 0
+    let frameTwo = 0
 
-      return () => {
-        window.clearTimeout(timeout)
-        window.removeEventListener('load', refresh)
-        window.removeEventListener('resize', refresh)
-      }
-    },
-    { dependencies: [location.pathname] },
-  )
+    const refresh = () => {
+      frameOne = window.requestAnimationFrame(() => {
+        frameTwo = window.requestAnimationFrame(() => {
+          ScrollTrigger.refresh()
+        })
+      })
+    }
+
+    refresh()
+    window.addEventListener('load', refresh)
+    window.addEventListener('resize', refresh)
+
+    return () => {
+      window.cancelAnimationFrame(frameOne)
+      window.cancelAnimationFrame(frameTwo)
+      window.removeEventListener('load', refresh)
+      window.removeEventListener('resize', refresh)
+    }
+  }, [location.pathname])
 
   useGSAP(
     () => {

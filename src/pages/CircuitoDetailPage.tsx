@@ -32,31 +32,38 @@ export function CircuitoDetailPage() {
     () => {
       if (!introRef.current || !circuito) return
 
+      const introCopyItems = introRef.current.querySelectorAll<HTMLElement>('[data-intro-copy] > *')
+      const introMetaItems = introRef.current.querySelectorAll<HTMLElement>('[data-intro-meta-item]')
+
       if (prefersReducedMotion()) {
-        gsap.set('[data-intro-copy] > *', { opacity: 1, y: 0 })
-        gsap.set('[data-intro-meta-item]', { opacity: 1, y: 0 })
+        gsap.set(introCopyItems, { opacity: 1, y: 0 })
+        gsap.set(introMetaItems, { opacity: 1, y: 0 })
         return
       }
 
-      gsap.from('[data-intro-copy] > *', {
-        opacity: 0,
-        y: 24,
-        duration: 0.7,
-        stagger: 0.08,
-        ease: 'power2.out',
-        scrollTrigger: createOneShotTrigger(introRef.current, 'top 74%'),
-      })
+      if (introCopyItems.length) {
+        gsap.from(introCopyItems, {
+          opacity: 0,
+          y: 24,
+          duration: 0.7,
+          stagger: 0.08,
+          ease: 'power2.out',
+          scrollTrigger: createOneShotTrigger(introRef.current, 'top 74%'),
+        })
+      }
 
-      gsap.from('[data-intro-meta-item]', {
-        opacity: 0,
-        y: 18,
-        duration: 0.6,
-        stagger: 0.08,
-        ease: 'power2.out',
-        scrollTrigger: createOneShotTrigger(introRef.current, 'top 68%'),
-      })
+      if (introMetaItems.length) {
+        gsap.from(introMetaItems, {
+          opacity: 0,
+          y: 18,
+          duration: 0.6,
+          stagger: 0.08,
+          ease: 'power2.out',
+          scrollTrigger: createOneShotTrigger(introRef.current, 'top 68%'),
+        })
+      }
     },
-    { scope: introRef, dependencies: [circuito?.id] },
+    { dependencies: [circuito?.id], revertOnUpdate: true },
   )
 
   useGSAP(
@@ -78,7 +85,7 @@ export function CircuitoDetailPage() {
         scrollTrigger: createOneShotTrigger(destacadosRef.current, 'top 75%'),
       })
     },
-    { scope: destacadosRef, dependencies: [circuito?.id] },
+    { dependencies: [circuito?.id], revertOnUpdate: true },
   )
 
   const suggested = useMemo(() => (circuito ? getSuggestedCircuitos(circuito) : []), [circuito])

@@ -19,26 +19,33 @@ export function TestimoniosSection() {
 
       const cards = gsap.utils.toArray<HTMLElement>('[data-testimonial-card]', sectionRef.current)
       const metrics = gsap.utils.toArray<HTMLElement>('[data-metric-item]', sectionRef.current)
+      const avatars = sectionRef.current.querySelectorAll<HTMLElement>('[data-testimonial-avatar]')
+      const stars = sectionRef.current.querySelectorAll<HTMLElement>('[data-stars] span')
+      const bodyItems = sectionRef.current.querySelectorAll<HTMLElement>('[data-testimonial-body] > *')
+      const outroItems = sectionRef.current.querySelectorAll<HTMLElement>('[data-testimonios-outro] > *')
+      const introItems = sectionRef.current.querySelectorAll<HTMLElement>('[data-testimonios-intro] > *')
 
       if (prefersReducedMotion()) {
         gsap.set(cards, { opacity: 1, y: 0, rotate: 0, clearProps: 'transform' })
-        gsap.set('[data-testimonial-avatar]', { opacity: 1, scale: 1 })
-        gsap.set('[data-stars] span', { opacity: 1, scale: 1, y: 0 })
-        gsap.set('[data-testimonial-body] > *', { opacity: 1, y: 0 })
+        gsap.set(avatars, { opacity: 1, scale: 1 })
+        gsap.set(stars, { opacity: 1, scale: 1, y: 0 })
+        gsap.set(bodyItems, { opacity: 1, y: 0 })
         gsap.set(metrics, { opacity: 1, y: 0 })
-        gsap.set('[data-testimonios-outro] > *', { opacity: 1, y: 0 })
+        gsap.set(outroItems, { opacity: 1, y: 0 })
         return
       }
 
       const intro = gsap.timeline({ scrollTrigger: { ...createOneShotTrigger(sectionRef.current, 'top 72%') } })
 
-      intro.from('[data-testimonios-intro] > *', {
-        opacity: 0,
-        y: 22,
-        duration: 0.72,
-        stagger: 0.08,
-        ease: 'power2.out',
-      })
+      if (introItems.length) {
+        intro.from(introItems, {
+          opacity: 0,
+          y: 22,
+          duration: 0.72,
+          stagger: 0.08,
+          ease: 'power2.out',
+        })
+      }
 
       cards.forEach((card, index) => {
         const avatar = card.querySelector<HTMLElement>('[data-testimonial-avatar]')
@@ -87,16 +94,18 @@ export function TestimoniosSection() {
         })
       }
 
-      gsap.from('[data-testimonios-outro] > *', {
-        opacity: 0,
-        y: 22,
-        stagger: 0.1,
-        duration: 0.72,
-        ease: 'power2.out',
-        scrollTrigger: createOneShotTrigger(sectionRef.current, 'bottom 78%'),
-      })
+      if (outroItems.length) {
+        gsap.from(outroItems, {
+          opacity: 0,
+          y: 22,
+          stagger: 0.1,
+          duration: 0.72,
+          ease: 'power2.out',
+          scrollTrigger: createOneShotTrigger(sectionRef.current, 'bottom 78%'),
+        })
+      }
     },
-    { scope: sectionRef },
+    [],
   )
 
   return (

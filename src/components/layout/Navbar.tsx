@@ -59,9 +59,12 @@ export function Navbar({ isMenuOpen, onMenuChange, transparentAtTop = true }: Na
     () => {
       if (!menuRef.current) return
 
+      const menuItems = menuRef.current.querySelectorAll<HTMLElement>('[data-menu-item]')
+
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       if (reduced) {
         gsap.set(menuRef.current, { autoAlpha: isMenuOpen ? 1 : 0 })
+        gsap.set(menuItems, { opacity: 1, y: 0 })
         return
       }
 
@@ -73,7 +76,7 @@ export function Navbar({ isMenuOpen, onMenuChange, transparentAtTop = true }: Na
         })
 
         gsap.fromTo(
-          '[data-menu-item]',
+          menuItems,
           { y: 30, opacity: 0 },
           {
             y: 0,
@@ -91,7 +94,7 @@ export function Navbar({ isMenuOpen, onMenuChange, transparentAtTop = true }: Na
         })
       }
     },
-    { scope: menuRef, dependencies: [isMenuOpen] },
+    { dependencies: [isMenuOpen], revertOnUpdate: true },
   )
 
   return (

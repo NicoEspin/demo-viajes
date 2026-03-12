@@ -15,40 +15,57 @@ export function HeroSection() {
     () => {
       if (!sectionRef.current) return
 
+      const section = sectionRef.current
+      const heroBg = section.querySelector<HTMLElement>('[data-hero-bg]')
+      const heroOverlay = section.querySelector<HTMLElement>('[data-hero-overlay]')
+      const heroLabel = section.querySelector<HTMLElement>('[data-hero-label]')
+      const heroTitleLines = section.querySelectorAll<HTMLElement>('[data-hero-title] .line')
+      const heroSub = section.querySelector<HTMLElement>('[data-hero-sub]')
+      const heroIntro = section.querySelector<HTMLElement>('[data-hero-intro]')
+      const heroCtas = section.querySelectorAll<HTMLElement>('[data-hero-cta]')
+      const heroScroll = section.querySelector<HTMLElement>('[data-hero-scroll]')
+      const heroBadge = section.querySelector<HTMLElement>('[data-hero-badge]')
+      const heroScrollArrow = section.querySelector<HTMLElement>('[data-hero-scroll-arrow]')
+
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       if (reduced) {
-        gsap.set('[data-hero-overlay]', { opacity: 1 })
-        gsap.set('[data-hero-title] .line', { clipPath: 'inset(0% 0 0 0)' })
+        gsap.set(heroOverlay, { opacity: 1 })
+        gsap.set(heroTitleLines, { clipPath: 'inset(0% 0 0 0)' })
+        gsap.set([heroLabel, heroSub, heroIntro, heroScroll, heroBadge, ...heroCtas].filter(Boolean), { opacity: 1, y: 0 })
         return
       }
 
       const tl = gsap.timeline({ defaults: { ease: 'expo.out' } })
 
-      tl.from('[data-hero-bg]', { scale: 1.08, duration: 2, ease: 'power1.out' })
-      tl.from('[data-hero-overlay]', { opacity: 0, duration: 0.8 }, '-=1.6')
-      tl.from('[data-hero-label]', { opacity: 0, y: 15, duration: 0.8 }, '-=1.2')
-      tl.from(
-        '[data-hero-title] .line',
-        {
-          clipPath: 'inset(100% 0 0 0)',
-          duration: 1,
-          stagger: 0.2,
-        },
-        '-=1.1',
-      )
-      tl.from('[data-hero-sub]', { opacity: 0, y: 10, duration: 0.8 }, '-=0.5')
-      tl.from('[data-hero-intro]', { opacity: 0, y: 10, duration: 0.8 }, '-=0.55')
-      tl.from('[data-hero-cta]', { opacity: 0, y: 20, stagger: 0.12, duration: 0.6 }, '-=0.45')
-      tl.from('[data-hero-scroll]', { opacity: 0, duration: 0.6 }, '-=0.2')
-      tl.from('[data-hero-badge]', { opacity: 0, duration: 0.6 }, '-=0.35')
+      if (heroBg) tl.from(heroBg, { scale: 1.08, duration: 2, ease: 'power1.out' })
+      if (heroOverlay) tl.from(heroOverlay, { opacity: 0, duration: 0.8 }, '-=1.6')
+      if (heroLabel) tl.from(heroLabel, { opacity: 0, y: 15, duration: 0.8 }, '-=1.2')
+      if (heroTitleLines.length) {
+        tl.from(
+          heroTitleLines,
+          {
+            clipPath: 'inset(100% 0 0 0)',
+            duration: 1,
+            stagger: 0.2,
+          },
+          '-=1.1',
+        )
+      }
+      if (heroSub) tl.from(heroSub, { opacity: 0, y: 10, duration: 0.8 }, '-=0.5')
+      if (heroIntro) tl.from(heroIntro, { opacity: 0, y: 10, duration: 0.8 }, '-=0.55')
+      if (heroCtas.length) tl.from(heroCtas, { opacity: 0, y: 20, stagger: 0.12, duration: 0.6 }, '-=0.45')
+      if (heroScroll) tl.from(heroScroll, { opacity: 0, duration: 0.6 }, '-=0.2')
+      if (heroBadge) tl.from(heroBadge, { opacity: 0, duration: 0.6 }, '-=0.35')
 
-      gsap.to('[data-hero-scroll-arrow]', {
-        y: 6,
-        repeat: -1,
-        yoyo: true,
-        duration: 1.2,
-        ease: 'sine.inOut',
-      })
+      if (heroScrollArrow) {
+        gsap.to(heroScrollArrow, {
+          y: 6,
+          repeat: -1,
+          yoyo: true,
+          duration: 1.2,
+          ease: 'sine.inOut',
+        })
+      }
 
       gsap.to(mediaInnerRef.current, {
         yPercent: -20,
@@ -61,7 +78,7 @@ export function HeroSection() {
         },
       })
     },
-    { scope: sectionRef },
+    [],
   )
 
   return (

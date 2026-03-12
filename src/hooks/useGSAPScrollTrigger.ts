@@ -35,7 +35,6 @@ export const useScrollReveal = (
         ...options,
       })
     },
-    { scope: ref },
   )
 }
 
@@ -75,7 +74,6 @@ export const useImageReveal = (
         '<',
       )
     },
-    { scope: wrapperRef },
   )
 }
 
@@ -107,7 +105,6 @@ export const useBatchReveal = (selector: string, containerRef: RefObject<Element
         once: true,
       })
     },
-    { scope: containerRef },
   )
 }
 
@@ -139,7 +136,6 @@ export const useCountUp = (
         },
       })
     },
-    { scope: ref },
   )
 }
 
@@ -164,6 +160,5 @@ export const useParallax = (
         },
       })
     },
-    { scope: triggerRef },
   )
 }

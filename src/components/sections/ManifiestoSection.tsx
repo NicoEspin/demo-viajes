@@ -28,27 +28,32 @@ export function ManifiestoSection() {
     () => {
       if (!sectionRef.current) return
 
+      const copyItems = sectionRef.current.querySelectorAll<HTMLElement>('[data-manifiesto-copy] > *')
+      const copy = sectionRef.current.querySelector<HTMLElement>('[data-manifiesto-copy]')
+
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       if (reduced) {
-        gsap.set('[data-manifiesto-copy] > *', { opacity: 1, y: 0 })
+        gsap.set(copyItems, { opacity: 1, y: 0 })
         return
       }
 
-      gsap.from('[data-manifiesto-copy] > *', {
-        opacity: 0,
-        y: 50,
-        stagger: 0.12,
-        duration: 1,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: '[data-manifiesto-copy]',
-          start: 'top 75%',
-          once: true,
-          toggleActions: 'play none none none',
-        },
-      })
+      if (copyItems.length && copy) {
+        gsap.from(copyItems, {
+          opacity: 0,
+          y: 50,
+          stagger: 0.12,
+          duration: 1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: copy,
+            start: 'top 75%',
+            once: true,
+            toggleActions: 'play none none none',
+          },
+        })
+      }
     },
-    { scope: sectionRef },
+    [],
   )
 
   return (

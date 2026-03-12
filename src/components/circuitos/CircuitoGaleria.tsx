@@ -20,11 +20,12 @@ export function CircuitoGaleria({ circuito, label, titleLines }: CircuitoGaleria
       if (!sectionRef.current) return
 
       const cards = gsap.utils.toArray<HTMLElement>('[data-galeria-item]', sectionRef.current)
+      const innerItems = sectionRef.current.querySelectorAll<HTMLElement>('[data-galeria-inner]')
 
       if (prefersReducedMotion()) {
         gsap.set(cards, { opacity: 1, y: 0 })
-        gsap.set('[data-galeria-inner]', { scale: 1 })
-        gsap.set('[data-galeria-item]', { clipPath: 'inset(0 0 0% 0)' })
+        gsap.set(innerItems, { scale: 1 })
+        gsap.set(cards, { clipPath: 'inset(0 0 0% 0)' })
         return
       }
 
@@ -44,7 +45,7 @@ export function CircuitoGaleria({ circuito, label, titleLines }: CircuitoGaleria
         }
       })
     },
-    { scope: sectionRef },
+    { dependencies: [circuito.id], revertOnUpdate: true },
   )
 
   return (
